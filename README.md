@@ -156,12 +156,12 @@ the `audit` table).
 
 ## Google Drive backup
 
-Settings › **Google Drive Backup** lets a doctor connect a Google account. Every night from about 2 AM (clinic time zone, `CLINIC_TZ`, default Asia/Kolkata) the server saves `MyClinicDesk_Backup_YYYY-MM-DD.zip` to a **MyClinicDesk Backups** folder in that Drive:
+Settings › **Google Drive Backup** lets a doctor connect a Google account. **Back Up Now** saves `MyClinicDesk_Backup_YYYY-MM-DD.zip` to a **MyClinicDesk Backups** folder in that Drive:
 
 - `Patient_Reports/OP-0001_Name.pdf`: one Patient Report per patient (pdfkit)
 - `Clinic_Records_YYYY-MM-DD.xlsx`: Patients, Visits, Prescriptions and Bills sheets (exceljs)
 
-The newest 30 backups are kept. A failed night is retried every hour. **Back Up Now** runs one immediately. It is available on an active trial or the paid plan. The app uses the `drive.file` permission, so it can only see the files it creates. Refresh tokens are stored AES-256-GCM encrypted in the `gdrive` table. PDFs use the built-in PDF fonts, so text in Indian scripts shows as `?` in the PDF but is kept in full in the Excel file.
+The newest 30 backups are kept. The nightly schedule is turned off (`GD.start()` is not called in `server.js`). It is available on an active trial or the paid plan. The app uses the `drive.file` permission, so it can only see the files it creates. Refresh tokens are stored AES-256-GCM encrypted in the `gdrive` table. PDFs use the built-in PDF fonts, so text in Indian scripts shows as `?` in the PDF but is kept in full in the Excel file.
 
 Setup, using the same Google Cloud project and OAuth client as "Continue with Google":
 

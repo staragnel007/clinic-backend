@@ -250,7 +250,7 @@ app.get("/auth/google/callback",A(async(q,s)=>{const fail=m=>{console.error("Goo
   catch(e){if(e.code==="23505")return s.redirect("/?auth=google_taken");throw e}}
  await login(s,u.id);await audit(u,"login_google");s.redirect("/")}));
 
-/* Google Drive backup (gdrive.js): connect, nightly zip of Patient Report PDFs + Excel records */
+/* Google Drive backup (gdrive.js): connect, on-demand zip of Patient Report PDFs + Excel records */
 const GD=require("./gdrive")({Q,one,all,clinic,audit,str,base,self,who,TZ,SH,GID,GSECRET,A});GD.authRoutes(app);
 
 /* founder / super admin (separate from doctor logins; needs ADMIN_PASSWORD) */
@@ -443,7 +443,7 @@ app.put("/api/:c/:id",coll,A(async(q,s)=>{const d={...q.body,id:q.params.id};if(
 app.use((e,q,s,n)=>{if(e.type==="entity.parse.failed"||e.type==="entity.too.large")return s.status(400).json({error:"Bad request"});console.error(e);s.status(500).json({error:"Server error"})});
 
 (async()=>{await init();DUMMY=await hashPw(crypto.randomBytes(8).toString("hex"));
- GD.start();
+ /* nightly Google Drive backup is turned off; call GD.start() here to turn it back on. Back Up Now still works. */
  setInterval(()=>Q("DELETE FROM shared_docs WHERE exp<now()").catch(()=>{}),36e5).unref();
  const srv=app.listen(PORT,()=>console.log("Clinic server running on port "+PORT));
  const stop=()=>srv.close(()=>pool.end().then(()=>process.exit(0)));process.on("SIGTERM",stop);process.on("SIGINT",stop)})()

@@ -1,5 +1,5 @@
 /* Google Drive backup.
-   Each night (about 2 AM clinic time) every connected clinic on an active trial or the paid plan gets
+   The nightly schedule (start) is turned off in server.js. On Back Up Now, a connected clinic on an active trial or the paid plan gets
    MyClinicDesk_Backup_YYYY-MM-DD.zip in a "MyClinicDesk Backups" folder of the doctor's Google Drive:
      Patient_Reports/OP-0001_Name.pdf   one Patient Report per patient (pdfkit)
      Clinic_Records_YYYY-MM-DD.xlsx     Patients, Visits, Prescriptions and Bills sheets (exceljs)
